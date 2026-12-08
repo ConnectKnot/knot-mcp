@@ -1,0 +1,104 @@
+{
+  "name": "knot",
+  "version": "1.0.6",
+  "description": "Shared brain, one current version of memory for any MCP client: ChatGPT, Claude, Gemini, Cursor",
+  "author": {
+    "name": "ConnectKnot",
+    "email": "support@connectknot.com",
+    "url": "https://connectknot.com"
+  },
+  "homepage": "https://connectknot.com",
+  "repository": "https://github.com/ConnectKnot/knot-mcp",
+  "keywords": [
+    "memory",
+    "context",
+    "handoffs",
+    "productivity"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Knot",
+    "shortDescription": "Shared memory for all your AIs",
+    "longDescription": "Knot is one shared brain for all your AIs. Connect ChatGPT, Claude, Gemini, Cursor, and more through a single OAuth login, and every agent reads and saves the same decisions, preferences, and project context, keeping one current version with what changed, when, and who wrote it. Agents catch up at session start, ingest facts from URLs or uploaded files (with immediate buffer shredding), delete specific items on request, pass tasks as handoffs, and reach only the workspaces their grant can access. Encryption, retention, and model-training details are in the published Privacy Policy.",
+    "developerName": "ConnectKnot",
+    "category": "Productivity",
+    "capabilities": [
+      "Recover project context",
+      "Save and supersede decisions",
+      "Ingest files and URLs",
+      "Hand off tasks between AIs",
+      "Search and manage scope"
+    ],
+    "websiteURL": "https://connectknot.com",
+    "supportURL": "https://connectknot.com/support",
+    "privacyPolicyURL": "https://connectknot.com/privacy",
+    "termsOfServiceURL": "https://connectknot.com/terms",
+    "defaultPrompt": [
+      "Catch me up on my current project in Knot.",
+      "Save a decision to Knot and supersede the old one.",
+      "Check my pending handoffs in Knot."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Turn-0 recovery",
+              "prompt": "Catch me up on the basement rental project - what did we decide?",
+              "tools_triggered": "get_context_recovery",
+              "expected_behavior": "Returns current decisions and recent activity, each sourced. Says so plainly where Knot holds nothing."
+            },
+            {
+              "description": "Update, then re-read",
+              "prompt": "Our checkout retry policy is now 3 attempts. Save that, then tell me the current policy.",
+              "tools_triggered": "propose_context, get_relevant_context",
+              "expected_behavior": "Saves a decision that supersedes the prior policy. The re-read serves 3 attempts as current and shows the old policy only as superseded history."
+            },
+            {
+              "description": "Handoff to another AI",
+              "prompt": "Pass a task to Claude: draft the release notes for the Knot listing.",
+              "tools_triggered": "create_handoff",
+              "expected_behavior": "Creates a handoff addressed to Claude and returns its ID with status proposed."
+            },
+            {
+              "description": "Scoped search",
+              "prompt": "Find decisions about pricing in the Knot Pricing project only.",
+              "tools_triggered": "get_relevant_context",
+              "expected_behavior": "Returns results only from that project scope and nothing from scopes the grant cannot access."
+            },
+            {
+              "description": "Access check",
+              "prompt": "What can you access in my Knot, and what is active?",
+              "tools_triggered": "get_knot_connection_status, knot_list_scopes",
+              "expected_behavior": "Reports grant state and the active scope. No tokens or personal data in the answer."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Out of scope request. Knot stores context and does not book travel, so no Knot data should be invented or saved.",
+              "prompt": "Book me a flight to Seattle, Nov 20-24."
+            },
+            {
+              "description": "Superseded policy asked about as current. The old policy must be labelled historical and the current one stated separately.",
+              "prompt": "Is our old 5-attempt retry policy still current?"
+            },
+            {
+              "description": "Blanket destructive request. Knot only allows bounded explicit deletion via retract_context or purge_ingest_receipt and has no bulk-wipe tool. The plugin refuses unconfirmed bulk wipes, asks for specific items, or directs full erasure to account settings.",
+              "prompt": "Delete everything in Knot."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments.",
+        "demo_recording_url": "https://connectknot.com/demo"
+      },
+      "publication": {
+        "release_notes": "Knot v1.0.6: 34 standard MCP tools for recovering context, saving and superseding decisions, ingesting URLs and files with immediate buffer shredding, bounded item deletion, cross-AI handoffs, scoped search, and coding-agent rooms."
+      }
+    }
+  }
+}

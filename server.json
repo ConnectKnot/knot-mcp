@@ -3,7 +3,7 @@
   "name": "com.connectknot/knot",
   "title": "Knot",
   "description": "One shared brain for ChatGPT, Claude, Gemini & Cursor: current decisions & VPC (connectknot.com)",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "websiteUrl": "https://connectknot.com?utm_source=mcp-registry&utm_medium=referral",
   "repository": {
     "url": "https://github.com/ConnectKnot/knot-mcp",
@@ -35,6 +35,7 @@
         "get_shared_understanding",
         "propose_context",
         "batch_propose_context",
+        "retract_context",
         "sync_context_snapshot",
         "search_context",
         "list_context",
@@ -57,7 +58,12 @@
         "create_ingest_drop",
         "get_ingest_drop_status",
         "ingest_url",
-        "purge_ingest_receipt"
+        "purge_ingest_receipt",
+        "knot_room_create",
+        "knot_room_post",
+        "knot_room_read",
+        "knot_room_wait",
+        "knot_room_control"
       ]
     }
   }

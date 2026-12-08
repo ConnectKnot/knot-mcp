@@ -1,4 +1,4 @@
-# Claude Connectors Directory Submission: Detail Card Copy
+# Claude Connectors Directory Submission - Detail Card Copy
 
 Submit at: `https://claude.ai/directory/manage`
 
@@ -7,21 +7,20 @@ Submit at: `https://claude.ai/directory/manage`
 | Field | Limit | Value | Length |
 | :--- | :--- | :--- | :--- |
 | **Name** | `<= 100` chars | `Knot` | `4` chars |
-| **Tagline** | `<= 55` chars | `One shared brain for every AI you use.` | `38` chars |
-| **Description** | `<= 2,000` chars | See verbatim block below | `468` chars |
-| **Remote MCP Endpoint** | HTTPS URI | `https://api.connectknot.com/mcp` | HTTPS |
-| **Transport** | Protocol | `streamable-http` | Streamable HTTP |
-| **Authentication** | OAuth | OAuth 2.1 with PKCE & Dynamic Client Registration | OAuth 2.1 |
-| **Suggested Categories** | Directory | `Productivity`, `Developer Tools` | 2 categories |
-| **Documentation URL** | HTTPS URI | `https://connectknot.com/quickstart` | HTTPS |
-| **Agent Instructions URL** | HTTPS URI | `https://connectknot.com/agents.md` | HTTPS |
-| **Enterprise VPC URL** | HTTPS URI | `https://connectknot.com/enterprise-brain` | HTTPS |
-| **Privacy Policy URL** | HTTPS URI | `https://connectknot.com/privacy` | HTTPS |
-| **Terms of Service URL** | HTTPS URI | `https://connectknot.com/terms` | HTTPS |
-| **Support URL** | HTTPS URI | `https://connectknot.com/support` (`support@connectknot.com`) | HTTPS |
+| **Tagline** | `<= 55` chars | `One current version of memory for every AI you use.` | `51` chars |
+| **Description** | `<= 2,000` chars | See verbatim block below | `626` chars |
+| **Remote MCP Endpoint** | HTTPS URI | `https://api.connectknot.com/mcp` | - |
+| **Transport** | N/A | `streamable-http` | - |
+| **Authentication** | N/A | OAuth 2.1 with PKCE & Dynamic Client Registration | - |
+| **Suggested Categories** | N/A | `Productivity`, `Developer Tools` | - |
+| **Documentation URL** | HTTPS URI | `https://connectknot.com/quickstart` | - |
+| **Agent Instructions URL** | HTTPS URI | `https://connectknot.com/agents.md` | - |
+| **Privacy Policy URL** | HTTPS URI | `https://connectknot.com/privacy` | - |
+| **Terms of Service URL** | HTTPS URI | `https://connectknot.com/terms` | - |
+| **Support URL** | HTTPS URI | `https://connectknot.com/support` (`support@connectknot.com`) | - |
 | **Primary Brand Icon (`512x512` PNG)** | PNG | `https://api.connectknot.com/api/brand/knot-icon.png` | `78,387` bytes |
-| **Medium Brand Icon (`128x128` PNG)** | PNG | `https://api.connectknot.com/favicon.png` | `13,806` bytes |
-| **Compact Icon (`64x64` PNG < 5KB)** | PNG | `https://api.connectknot.com/api/brand/knot-icon-64.png` | `3,590` bytes |
+| **Medium Brand Icon (`128x128` PNG)** | PNG | `https://api.connectknot.com/favicon.png` (and `https://connectknot.com/favicon.png`) | `13,806` bytes |
+| **Fallback Compact Icon (`64x64` PNG < 5KB)** | PNG | `https://api.connectknot.com/api/brand/knot-icon-64.png` | `3,590` bytes |
 
 ---
 
@@ -32,24 +31,29 @@ Submit at: `https://claude.ai/directory/manage`
 Knot
 ```
 
-### Tagline (`38` / `55` chars)
+### Tagline (`51` / `55` chars)
 ```text
-One shared brain for every AI you use.
+One current version of memory for every AI you use.
 ```
 
-### Description (`469` / `2,000` chars)
+### Description (`626` / `2,000` chars)
 ```text
-Knot is one shared brain for all your AIs. Connect ChatGPT, Claude, Gemini, Cursor, and enterprise agents through OAuth 2.1, and every AI reads and updates the same decisions and project notes on one current version (v1->v2) with clear history. Drop PDFs or URLs to extract clean quoted facts while shredding raw files right away, pass tasks between AIs, or self-host EnterpriseBrain in your VPC. Encryption and training details are in the Privacy Policy.
+Knot is one shared brain for all your AIs. Connect Claude, ChatGPT, Gemini, Cursor, and more through a single OAuth login, and every agent reads and saves the same decisions, preferences, and project context. Knot keeps one current version with what changed, when, and who wrote it. Agents catch up at session start, save updated decisions, extract grounded facts from URLs or uploaded files (then immediately shred source buffers), delete specific items on request, pass tasks as handoffs, and reach only the workspaces your grant allows. Encryption, retention, and model-training details are in the published Privacy Policy.
 ```
 
 ---
 
-## Tool Surface & Annotation Verification (`v1.0.5`)
+## Tool Surface & Annotation Verification (`v1.0.6`)
 
-- **Standard User Grant Surface:** `28` tools (read, retrieval, `v1 -> v2` proposals, shredded document/URL ingestion, cross-AI handoffs, and workspace scopes).
-- **Gated Developer Surface:** Developer-admin tools remain gated behind opt-in developer OAuth scopes and are not advertised on standard user grants.
+- **Standard User Grant Surface:** `34` tools (`title`, `readOnlyHint`, `destructiveHint`, and `openWorldHint` explicitly declared on all 34; zero write parameters on `readOnlyHint: true` tools).
+  - **`destructiveHint: true` (`3` standard tools):** `retract_context` (bounded permanent item removal, max 20 explicit IDs/refs), `purge_ingest_receipt` (retracts items from a specific ingest receipt), `knot_room_control` (can archive rooms or revoke guest invites).
+  - **`openWorldHint: true` (`4` standard tools):** `knot_share_project`, `ingest_url`, `knot_room_create`, `knot_room_control`.
+  - **Idempotent (`idempotentHint: true`):** `propose_context`, `batch_propose_context`, `sync_context_snapshot`, `knot_set_active_scope`, `retract_context`, `purge_ingest_receipt`.
+  - **Optional Skill Bundle:** [`skills/knot-memory/SKILL.md`](./skills/knot-memory/SKILL.md)
+- **Gated Developer Surface:** `3` developer-admin tools (`knot_provision_developer_app`, `knot_list_developer_apps`, `knot_rotate_developer_credential`) are gated behind the opt-in `knot:developer` OAuth scope and are not advertised on standard user grants.
 
-## Justin-Owned Submission Inputs (At Portal Entry)
+## Domain Verification & Reviewer Inputs (At Portal Entry)
 
-- **Reviewer Test Account:** Populated email + password account (no OTP gate) for Anthropic directory reviewers.
-- **Screenshots / Demo Media:** Portal-requested screenshots or walkthrough clip if prompted.
+- **Optional Domain Verification Route:** `https://api.connectknot.com/.well-known/anthropic-domain-verification.txt` (pre-wired to `ANTHROPIC_DOMAIN_VERIFICATION_TOKEN`).
+- **Reviewer Test Account:** Populated Comp-Pro email + password account (no OTP/2FA gate) for Anthropic directory reviewers.
+- **Screenshots / Demo Media:** Portal-requested screenshots or walkthrough clip (`https://connectknot.com/demo`) if prompted.

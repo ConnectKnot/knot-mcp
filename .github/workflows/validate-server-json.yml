@@ -37,8 +37,8 @@ jobs:
               throw new Error("Remote endpoint must be https://api.connectknot.com/mcp");
             }
             const tools = manifest._meta?.["io.modelcontextprotocol.registry/publisher-provided"]?.tools;
-            if (!Array.isArray(tools) || tools.length !== 28) {
-              throw new Error(`Expected 28 user-facing tools in _meta, got ${tools?.length}`);
+            if (!Array.isArray(tools) || tools.length !== 34) {
+              throw new Error(`Expected 34 user-facing tools in _meta, got ${tools?.length}`);
             }
             if (!fs.existsSync("LICENSE")) {
               throw new Error("LICENSE file must exist");

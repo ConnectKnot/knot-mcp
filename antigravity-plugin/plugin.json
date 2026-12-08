@@ -1,7 +1,8 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "knot",
   "displayName": "Knot",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "One shared brain for ChatGPT, Claude, Gemini & Cursor: current decisions & VPC (connectknot.com)",
   "logo": "assets/logo.png",
   "author": {
